@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escola de Música</title>
+    <!-- Fonte Moderna -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= Variáveis de Cores ================= */
+        :root {
+            --primary: #cba365;      /* Dourado Suave */
+            --primary-dark: #8c6b45; /* Marrom Madeira */
+            --text: #333333;
+            --text-light: #666666;
+            --bg-light: #ffffff;
+            --bg-beige: #faf7f2;     /* Bege Claro */
+        }
+
+        /* ================= Reset e Estrutura ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-light) 0%, var(--bg-beige) 100%);
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* ================= Fundo Marca D'água Animada ================= */
+        .bg-watermark {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: -1;
+            /* Notas musicais em SVG incorporado para evitar links externos */
+            background-image: url("data:image/svg+xml,%3Csvg width='150' height='150' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30,70 C30,80 20,85 10,85 C5,85 0,80 0,70 C0,60 10,55 20,55 C25,55 30,60 30,70 Z M25,65 L25,10 L75,20 L75,75 C75,85 65,90 55,90 C50,90 45,85 45,75 C45,65 55,60 65,60 C70,60 75,65 75,75 L75,25 L30,15 L30,65 Z' fill='%23cba365' fill-opacity='0.04'/%3E%3C/svg%3E");
+            background-size: 400px;
+            animation: scrollBg 40s linear infinite;
+        }
+
+        @keyframes scrollBg {
+            0% { background-position: 0 0; }
+            100% { background-position: 400px 400px; }
+        }
+
+        /* ================= Cabeçalho ================= */
+        header {
+            padding: 2rem 5%;
+            display: flex;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* ================= Hero / Destaque ================= */
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            padding: 3rem 5%;
+            gap: 4rem;
+            min-height: 75vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .hero-content h2 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+        }
+
+        .hero-content p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .hero-carousel {
+            flex: 1;
+            min-width: 300px;
+            height: 500px;
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(140, 107, 69, 0.15);
+        }
+
+        .hero-slide {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            opacity: 0;
+            transition: opacity 1s ease-in-out, transform 5s linear;
+            object-fit: cover;
+            transform: scale(1);
+        }
+
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1.05); /* Zoom sutil para dar vida */
+        }
+
+        /* Títulos Padrão das Seções */
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 3rem;
+            font-weight: 700;
+        }
+
+        /* ================= Produtos ================= */
+        .products {
+            padding: 6rem 5%;
+            background-color: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            border: 1px solid rgba(203, 163, 101, 0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(140, 107, 69, 0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: contain;
+            margin-bottom: 1.5rem;
+            border-radius: 10px;
+        }
+
+        .product-name {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ================= Botões Gerais ================= */
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-size: 1.1rem;
+            box-shadow: 0 10px 20px rgba(203, 163, 101, 0.3);
+        }
+
+        .btn:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 15px 25px rgba(203, 163, 101, 0.4);
+        }
+
+        /* ================= Cursos e Combo ================= */
+        .courses {
+            padding: 6rem 5%;
+            text-align: center;
+        }
+
+        .combo-card {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+            box-shadow: 0 30px 60px rgba(140, 107, 69, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efeito de brilho giratório ao fundo do card */
+        .combo-card::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+            animation: rotateGlow 20s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .combo-card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .combo-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .combo-card p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .combo-card .btn {
+            background: #ffffff;
+            color: var(--primary-dark);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* ================= Avaliações ================= */
+        .testimonials {
+            padding: 6rem 5%;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .testimonials-stats {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        .testimonials-carousel-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 1rem 0;
+        }
+
+        .testimonials-track {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .testimonial-card {
+            flex: 0 0 calc(33.333% - 2rem);
+            margin: 0 1rem;
+            background: var(--bg-beige);
+            padding: 2rem;
+            border-radius: 20px;
+            box-sizing: border-box;
+            border: 1px solid rgba(203, 163, 101, 0.1);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.02);
+        }
+
+        .testimonal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.2rem;
+        }
+
+        .testimonal-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 1rem;
+            border: 2px solid var(--primary);
+        }
+
+        .testimonal-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .stars {
+            color: #f5c518;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .testimonal-text {
+            color: var(--text-light);
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* ================= Tela de Checkout ================= */
+        #checkout-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: var(--bg-beige);
+        }
+
+        .checkout-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 24px;
+            box-shadow: 0 30px 60px rgba(140, 107, 69, 0.1);
+            max-width: 500px;
+            width: 100%;
+        }
+
+        .checkout-title {
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .checkout-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .checkout-header img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-right: 1.5rem;
+            background: var(--bg-beige);
+        }
+
+        .checkout-product-details {
+            flex: 1;
+        }
+
+        #checkout-product-name {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .checkout-qty {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        #checkout-product-price {
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.3rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            margin-bottom: 2rem;
+            font-size: 1rem;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .back-btn:hover {
+            color: var(--primary-dark);
+        }
+
+        /* ================= Responsividade ================= */
+        @media (max-width: 900px) {
+            .hero-content h2 { font-size: 2.8rem; }
+            .testimonial-card { flex: 0 0 calc(50% - 2rem); }
+        }
+
+        @media (max-width: 600px) {
+            .hero-content h2 { font-size: 2.2rem; }
+            .testimonial-card { flex: 0 0 calc(100% - 2rem); }
+            .combo-card { padding: 3rem 1.5rem; }
+            .combo-card h3 { font-size: 1.8rem; }
+            .checkout-container { padding: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fundo de Partituras em movimento -->
+    <div class="bg-watermark"></div>
+
+    <div id="main-page">
+        <!-- Cabeçalho -->
+        <header>
+            <h1>Escola de Música</h1>
+        </header>
+
+        <!-- Seção Hero (Apresentação) -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Venha conhecer nossos cursos e instrumentos!</h2>
+                <p>Descubra o prazer de tocar. Oferecemos uma metodologia prática e envolvente para alunos de todos os níveis. Aprenda com profissionais renomados e tenha acesso aos melhores instrumentos do mercado.</p>
+                <button class="btn" onclick="document.querySelector('.courses').scrollIntoView({behavior: 'smooth'})">Ver Cursos</button>
+            </div>
+            
+            <!-- Imagens geradas localmente por IA -->
+            <div class="hero-carousel">
+                <img src="file:///C:/Users/GUSTAVO/.gemini/antigravity/brain/dac34f7f-c341-4b43-9bf8-fe2702d87730/teacher_cavaquinho_1778887194992.png" alt="Professor tocando cavaquinho" class="hero-slide active">
+                <img src="file:///C:/Users/GUSTAVO/.gemini/antigravity/brain/dac34f7f-c341-4b43-9bf8-fe2702d87730/teacher_piano_1778887329865.png" alt="Professor tocando piano" class="hero-slide">
+                <img src="file:///C:/Users/GUSTAVO/.gemini/antigravity/brain/dac34f7f-c341-4b43-9bf8-fe2702d87730/teacher_class_1778887366500.png" alt="Turma de música" class="hero-slide">
+            </div>
+        </section>
+
+        <!-- Seção de Produtos (Cavaquinhos) -->
+        <section class="products">
+            <h2 class="section-title">Nossos Cavaquinhos</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <img src="file:///C:/Users/GUSTAVO/.gemini/antigravity/brain/dac34f7f-c341-4b43-9bf8-fe2702d87730/cavaco_beginner_1778887406768.png" alt="Cavaco Iniciante" class="product-img">
+                    <h3 class="product-name">Cavaco Iniciante</h3>
+                    <div class="product-price">R$ 500,00</div>
+                    <button class="btn" onclick="openCheckout('Cavaco Iniciante', 'R$ 500,00', 'file:///C:/Users/GUSTAVO/.gemini/antigravity/brain/dac34f7f-c341-4b43-9bf8-fe2702d87730/cavaco_beginner_1778887406768.png')">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="file:///C:/Users/GUSTAVO/.gemini/antigravity/brain/dac34f7f-c341-4b43-9bf8-fe2702d87730/cavaco_intermediate_1778887418349.png" alt="Cavaco Intermediário" class="product-img">
+                    <h3 class="product-name">Cavaco Intermediário</h3>
+                    <div class="product-price">R$ 1.000,00</div>
+                    <button class="btn" onclick="openCheckout('Cavaco Intermediário', 'R$ 1.000,00', 'file:///C:/Users/GUSTAVO/.gemini/antigravity/brain/dac34f7f-c341-4b43-9bf8-fe2702d87730/cavaco_intermediate_1778887418349.png')">Comprar</button>
+                </div>
+                <div class="product-card">
+                    <img src="file:///C:/Users/GUSTAVO/.gemini/antigravity/brain/dac34f7f-c341-4b43-9bf8-fe2702d87730/cavaco_professional_1778887541354.png" alt="Cavaco Profissional" class="product-img">
+                    <h3 class="product-name">Cavaco Profissional</h3>
+                    <div class="product-price">R$ 2.000,00</div>
+                    <button class="btn" onclick="openCheckout('Cavaco Profissional', 'R$ 2.000,00', 'file:///C:/Users/GUSTAVO/.gemini/antigravity/brain/dac34f7f-c341-4b43-9bf8-fe2702d87730/cavaco_professional_1778887541354.png')">Comprar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Cursos e Combo -->
+        <section class="courses">
+            <h2 class="section-title">Aprenda com os Melhores</h2>
+            <div class="combo-card">
+                <div class="combo-card-content">
+                    <h3>Combo: Instrumento + Curso</h3>
+                    <p>Adquira o nosso Curso Completo de Cavaquinho ou Piano (R$ 1.400) e leve um Cavaquinho Profissional junto por um valor imperdível!</p>
+                    <div style="font-size: 2rem; font-weight: 700; margin-bottom: 2rem;">Apenas R$ 2.000 no PIX!</div>
+                    <button class="btn" onclick="openCheckout('Combo Instrumento + Curso', 'R$ 2.000,00', 'file:///C:/Users/GUSTAVO/.gemini/antigravity/brain/dac34f7f-c341-4b43-9bf8-fe2702d87730/cavaco_professional_1778887541354.png')">Aproveitar Oferta</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Avaliações -->
+        <section class="testimonials">
+            <h2 class="section-title">O que dizem nossos alunos</h2>
+            <div class="testimonials-stats">
+                Mais de 5.000 avaliações (Média 4.8/5 estrelas)
+            </div>
+            
+            <div class="testimonials-carousel-container">
+                <div class="testimonials-track" id="testimonials-track">
+                    <div class="testimonial-card">
+                        <div class="testimonal-header">
+                            <img src="https://i.pravatar.cc/150?img=1" alt="Avatar" class="testimonal-avatar">
+                            <div>
+                                <div class="testimonal-name">Mariana Silva</div>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <div class="testimonal-text">"As aulas são incríveis! Em poucas semanas já estava conseguindo tocar minhas primeiras músicas no cavaquinho. A didática dos professores é sensacional."</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonal-header">
+                            <img src="https://i.pravatar.cc/150?img=11" alt="Avatar" class="testimonal-avatar">
+                            <div>
+                                <div class="testimonal-name">Roberto Gomes</div>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <div class="testimonal-text">"Comprei o cavaco profissional e a qualidade é absurda. Vale cada centavo. O acabamento e o som são maravilhosos. Recomendo muito!"</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonal-header">
+                            <img src="https://i.pravatar.cc/150?img=3" alt="Avatar" class="testimonal-avatar">
+                            <div>
+                                <div class="testimonal-name">Camila Costa</div>
+                                <div class="stars">★★★★☆</div>
+                            </div>
+                        </div>
+                        <div class="testimonal-text">"Sempre tive o sonho de aprender piano. A escola tem um ambiente maravilhoso e professores muito pacientes. Melhor investimento do ano."</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonal-header">
+                            <img src="https://i.pravatar.cc/150?img=12" alt="Avatar" class="testimonal-avatar">
+                            <div>
+                                <div class="testimonal-name">Felipe Alves</div>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <div class="testimonal-text">"Aproveitei o combo do curso mais instrumento e foi a melhor escolha. Plataforma excelente e instrumento entregue no prazo e bem embalado."</div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="testimonal-header">
+                            <img src="https://i.pravatar.cc/150?img=5" alt="Avatar" class="testimonal-avatar">
+                            <div>
+                                <div class="testimonal-name">Juliana Mendes</div>
+                                <div class="stars">★★★★★</div>
+                            </div>
+                        </div>
+                        <div class="testimonal-text">"O curso é super completo. Vai desde o básico até técnicas bem avançadas. Estou muito satisfeita com meu progresso!"</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Interface de Checkout Oculta -->
+    <div id="checkout-page" style="display: none;">
+        <div class="checkout-container">
+            <button class="back-btn" onclick="closeCheckout()">
+                <!-- Ícone de seta simples em SVG -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Voltar à loja
+            </button>
+            <h2 class="checkout-title">Finalizar Compra</h2>
+            
+            <div class="checkout-header">
+                <img id="checkout-product-img" src="" alt="Produto">
+                <div class="checkout-product-details">
+                    <div id="checkout-product-name">Nome do Produto</div>
+                    <div class="checkout-qty">Quantidade: 1 un.</div>
+                    <div id="checkout-product-price">R$ 0,00</div>
+                </div>
+            </div>
+
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" required placeholder="Ex: João da Silva">
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" required placeholder="joao@email.com">
+                </div>
+                <div class="form-group">
+                    <label for="cpf">CPF</label>
+                    <!-- Somente números permitidos -->
+                    <input type="text" id="cpf" required placeholder="000.000.000-00" maxlength="14" oninput="this.value = this.value.replace(/[^0-9.-]/g, '')">
+                </div>
+                <button type="submit" class="btn checkout-btn">Confirmar Pagamento Simulado</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Lógica do Carrossel do Hero
+        const heroSlides = document.querySelectorAll('.hero-slide');
+        let currentHeroSlide = 0;
+        
+        setInterval(() => {
+            heroSlides[currentHeroSlide].classList.remove('active');
+            currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
+            heroSlides[currentHeroSlide].classList.add('active');
+        }, 5000); // 5 segundos de intervalo
+
+        // Lógica do Carrossel de Avaliações
+        const track = document.getElementById('testimonials-track');
+        const cards = document.querySelectorAll('.testimonial-card');
+        let currentTestimonial = 0;
+
+        function updateTestimonialCarousel() {
+            // Calcula quantas cartas cabem de acordo com a tela do usuário
+            let cardsPerView = window.innerWidth <= 600 ? 1 : (window.innerWidth <= 900 ? 2 : 3);
+            let maxIndex = cards.length - cardsPerView;
+            if (currentTestimonial > maxIndex) currentTestimonial = 0;
+            
+            let cardWidth = cards[0].offsetWidth + 32; // largura da carta + margens de 2rem
+            track.style.transform = `translateX(-${currentTestimonial * cardWidth}px)`;
+        }
+
+        setInterval(() => {
+            let cardsPerView = window.innerWidth <= 600 ? 1 : (window.innerWidth <= 900 ? 2 : 3);
+            let maxIndex = cards.length - cardsPerView;
+            currentTestimonial++;
+            if (currentTestimonial > maxIndex) {
+                currentTestimonial = 0;
+            }
+            updateTestimonialCarousel();
+        }, 5000);
+
+        // Recalcular posições se a tela mudar de tamanho
+        window.addEventListener('resize', () => {
+            setTimeout(updateTestimonialCarousel, 100);
+        });
+
+        // Lógica de Alternância de Telas (Checkout Simples)
+        function openCheckout(name, price, img) {
+            document.getElementById('main-page').style.display = 'none';
+            document.getElementById('checkout-page').style.display = 'flex';
+            
+            document.getElementById('checkout-product-name').textContent = name;
+            document.getElementById('checkout-product-price').textContent = price;
+            document.getElementById('checkout-product-img').src = img;
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function closeCheckout() {
+            document.getElementById('main-page').style.display = 'block';
+            document.getElementById('checkout-page').style.display = 'none';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Re-acionar cálculos das margens do carrossel ao voltar
+            updateTestimonialCarousel();
+        }
+
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Pagamento Simulado com Sucesso! Seu pedido foi registrado.');
+            closeCheckout();
+            e.target.reset(); // Limpa o formulário automaticamente
+        });
+    </script>
+</body>
+</html>
